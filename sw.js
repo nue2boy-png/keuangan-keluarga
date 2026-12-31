@@ -1,5 +1,5 @@
 // Service Worker - Keuangan Keluarga (App Shell v2)
-const NAMA_CACHE = 'keuangan-keluarga-shell-v3';
+const NAMA_CACHE = 'keuangan-keluarga-shell-v4';
 const ASET_SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', function (event) {
