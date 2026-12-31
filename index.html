@@ -3684,6 +3684,89 @@
     </div>
   </div>
   <!-- AKHIR BLOK: MODAL_M6 -->
+  <!-- BLOK: MODAL_LUPA_PW -->
+  <div id="modal-lupa-pw" class="latar-modal disembunyikan" role="dialog" aria-modal="true"
+    aria-labelledby="judul-modal-lupa-pw">
+    <div class="kotak-modal">
+      <div class="kepala-modal">
+        <h3 id="judul-modal-lupa-pw">Reset Password</h3>
+        <button type="button" id="btn-tutup-lupa-pw" class="btn btn-sekunder m6-btn-mini"
+          aria-label="Tutup reset password">
+          <svg class="ikon">
+            <use href="#ikon-tutup" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-lupa-pw-minta">
+        <p class="m6-ket" style="margin-bottom:12px;">
+          Masukkan username atau email terhubung. Jika akun aktif dan terhubung ke Telegram atau email, kode OTP 6 digit
+          akan dikirim (berlaku 10 menit).
+        </p>
+        <div class="grup-input">
+          <label for="lupa-pw-username">Username atau Email</label>
+          <input type="text" id="lupa-pw-username" class="input-kontrol" maxlength="100" required
+            autocomplete="username" autocapitalize="none" spellcheck="false"
+            placeholder="mis. admin atau nama@gmail.com">
+        </div>
+        <div
+          style="font-size:0.8rem;color:var(--teks-sekunder, #64748b);background:var(--bg-utama);border:1px solid var(--garis);border-radius:calc(var(--radius) - 4px);padding:10px;margin:12px 0;">
+          <strong>Belum terhubung Telegram &amp; email?</strong><br>
+          • <strong>Akun Pasangan:</strong> minta Admin mereset lewat <em>Profil &amp; Atur → Kelola Akun → Reset
+            Password</em>.<br>
+          • <strong>Akun Admin (pemilik Sheet):</strong> jalankan <code>pulihkanAdmin</code> di Editor Apps Script lalu
+          lihat Log Eksekusi.
+        </div>
+        <div class="kaki-modal">
+          <button type="submit" id="btn-kirim-otp-pw" class="btn btn-primer" style="width:100%;">Kirim Kode OTP</button>
+        </div>
+      </form>
+
+      <form id="form-lupa-pw-konfirmasi" class="disembunyikan">
+        <p id="info-lupa-pw-otp" class="m6-ket" data-kosongkan="ya" style="margin-bottom:12px;"></p>
+        <div class="grup-input">
+          <label for="lupa-pw-otp">Kode OTP (6 Digit)</label>
+          <input type="text" id="lupa-pw-otp" class="input-kontrol" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
+            required autocomplete="one-time-code" placeholder="000000">
+        </div>
+        <div class="grup-input">
+          <label for="lupa-pw-baru">Password Baru (min. 8 karakter)</label>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="password" id="lupa-pw-baru" class="input-kontrol" minlength="8" maxlength="100" required
+              autocomplete="new-password" style="padding-right:42px;width:100%;">
+            <button type="button" data-intip-pw="lupa-pw-baru" aria-label="Tampilkan password baru"
+              style="position:absolute;right:8px;background:transparent;border:none;cursor:pointer;color:inherit;padding:4px;display:flex;align-items:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="grup-input">
+          <label for="lupa-pw-konfirmasi">Ulangi Password Baru</label>
+          <div style="position:relative;display:flex;align-items:center;">
+            <input type="password" id="lupa-pw-konfirmasi" class="input-kontrol" minlength="8" maxlength="100" required
+              autocomplete="new-password" style="padding-right:42px;width:100%;">
+            <button type="button" data-intip-pw="lupa-pw-konfirmasi" aria-label="Tampilkan ulangi password"
+              style="position:absolute;right:8px;background:transparent;border:none;cursor:pointer;color:inherit;padding:4px;display:flex;align-items:center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="kaki-modal">
+          <button type="button" id="btn-ulang-lupa-pw" class="btn btn-sekunder">Ulangi</button>
+          <button type="submit" id="btn-simpan-lupa-pw" class="btn btn-primer">Simpan Password Baru</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- AKHIR BLOK: MODAL_LUPA_PW -->
   <!-- BLOK: MODAL_AI -->
   <div id="modal-ai-detail" class="latar-modal disembunyikan" role="dialog" aria-modal="true"
     aria-labelledby="ai-modal-judul">
