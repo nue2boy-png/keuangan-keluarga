@@ -4033,7 +4033,11 @@
 
       if (res && res.ok) return res.data;
       if (res && res.sesiHabis) {
-        keluarKeLogin(res.pesan || 'Sesi berakhir. Silakan login kembali.');
+        console.warn('[SESI_HABIS]', namaFungsi, res.pesan);
+        const tokenReq = bodyReq.token || '';
+        if (STATE.token && tokenReq === STATE.token) {
+          keluarKeLogin(res.pesan || 'Sesi berakhir. Silakan login kembali.');
+        }
         throw new Error(res.pesan || 'Sesi berakhir.');
       }
       const msgTolak = (res && res.pesan) ? res.pesan : 'Permintaan ditolak oleh server.';
@@ -4114,6 +4118,7 @@
       const target = document.getElementById('sec-' + idMenu);
       if (target) target.classList.remove('disembunyikan');
       teks('judul-halaman', JUDUL_MENU[idMenu] || 'Keuangan Keluarga');
+      try { sessionStorage.setItem('KK_MENU_AKTIF_V3', idMenu); } catch (abaikan) { }
       if ((!sudahDimuat[idMenu] || paksaSegarkan) && typeof REGISTRI_PEMUAT_MENU[idMenu] === 'function') {
         await REGISTRI_PEMUAT_MENU[idMenu]();
         sudahDimuat[idMenu] = true;
@@ -4132,7 +4137,12 @@
       perbaruiHeaderPengguna();
       document.getElementById('halaman-login').classList.add('disembunyikan');
       document.getElementById('halaman-utama').classList.remove('disembunyikan');
-      await bukaMenu('m1', true);
+      let menuAwal = 'm1';
+      try {
+        const simpanMenu = sessionStorage.getItem('KK_MENU_AKTIF_V3');
+        if (simpanMenu && document.getElementById('sec-' + simpanMenu)) menuAwal = simpanMenu;
+      } catch (abaikan) { }
+      await bukaMenu(menuAwal, true);
     }
 
     function keluarKeLogin(pesanOpsional) {
@@ -4141,6 +4151,7 @@
       sedangWajibGantiPw = false;
       Object.keys(sudahDimuat).forEach(function (k) { delete sudahDimuat[k]; });
       try { localStorage.removeItem(KUNCI_TOKEN_SESI); } catch (abaikan) { }
+      try { sessionStorage.removeItem('KK_MENU_AKTIF_V3'); } catch (abaikan) { }
 
       if (tokenLama && apiSudahSiap()) {
         try {
@@ -4340,11 +4351,19 @@
         try { tokenSimpan = localStorage.getItem(KUNCI_TOKEN_SESI); } catch (abaikan) { }
         if (tokenSimpan) {
           STATE.token = tokenSimpan;
+          let awal = null;
           try {
-            const awal = await panggil('muatAwal', tokenSimpan, STATE.bulanAktif);
-            await masukSetelahAuth(awal);
-          } catch (abaikan) {
-            keluarKeLogin();
+            awal = await panggil('muatAwal', tokenSimpan, STATE.bulanAktif);
+          } catch (err) {
+            console.warn('[AUTO_LOGIN_GAGAL]', err && err.message);
+          }
+          if (awal && STATE.token) {
+            try {
+              await masukSetelahAuth(awal);
+            } catch (errRender) {
+              console.error('[RENDER_AWAL_GAGAL]', errRender);
+              tampilToast('Sebagian data gagal dimuat saat refresh. Tekan F5 sekali lagi.', 'peringatan');
+            }
           }
         }
       }
