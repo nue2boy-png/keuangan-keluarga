@@ -6550,7 +6550,8 @@
         document.getElementById('m6-profil-inisial').value = String(u.inisial || '');
         document.getElementById('m6-profil-mode').value = String(u.modeUi || 'LENGKAP').toUpperCase();
         document.getElementById('m6-profil-username').value = String(u.username || '');
-
+        const inpEmailProfil = document.getElementById('m6-profil-email');
+        if (inpEmailProfil) inpEmailProfil.value = String(u.email || '');
         const terhubung = Boolean(u.telegramTerhubung);
         const badgeTg = document.getElementById('m6-tg-status');
         teks(badgeTg, terhubung ? 'Terhubung' : 'Belum Terhubung');
@@ -6700,6 +6701,7 @@
         teks('judul-modal-m6-user', isEdit ? 'Edit Akun Pengguna' : 'Tambah Akun Baru');
         document.getElementById('m6-user-id').value = isEdit ? String(item.idPengguna) : '';
         document.getElementById('m6-user-username').value = isEdit ? String(item.username || '') : '';
+        document.getElementById('m6-user-email').value = isEdit ? String(item.email || '') : '';
         document.getElementById('m6-user-nama').value = isEdit ? String(item.nama || '') : '';
         document.getElementById('m6-user-role').value = isEdit ? String(item.role || 'PASANGAN').toUpperCase() : 'PASANGAN';
         document.getElementById('m6-user-label').value = isEdit ? String(item.labelPeran || '') : 'Pasangan';
@@ -6920,6 +6922,7 @@
           const payload = {
             idPengguna: document.getElementById('m6-user-id').value.trim(),
             username: document.getElementById('m6-user-username').value.trim().toLowerCase(),
+            email: (document.getElementById('m6-user-email').value || '').trim().toLowerCase(),
             nama: document.getElementById('m6-user-nama').value.trim(),
             role: document.getElementById('m6-user-role').value,
             labelPeran: document.getElementById('m6-user-label').value.trim(),
