@@ -2833,13 +2833,13 @@
 
               <div class="kartu">
                 <div class="m6-judul-kartu">Username &amp; Keamanan Akun</div>
-                <p class="m6-ket">Username dipakai saat login (3–30 karakter huruf kecil, angka, titik, garis bawah,
-                  atau strip).</p>
+                <p class="m6-ket">Dipakai saat login. Isi username (3-30 karakter: huruf kecil, angka, titik, _, -) atau
+                  alamat email valid (maks. 100 karakter).</p>
                 <form id="form-m6-username">
                   <div class="grup-input">
-                    <label for="m6-profil-username">Username Login</label>
-                    <input type="text" id="m6-profil-username" class="input-kontrol" minlength="3" maxlength="30"
-                      required placeholder="nama.pengguna">
+                    <label for="m6-profil-username">Username atau Email</label>
+                    <input type="text" id="m6-profil-username" class="input-kontrol" minlength="3" maxlength="100"
+                      required autocapitalize="none" spellcheck="false" placeholder="mis. budi atau nama@gmail.com">
                   </div>
                   <div class="m6-baris-tombol">
                     <button type="submit" id="m6-btn-simpan-username" class="btn btn-sekunder">Ubah Username</button>
@@ -2852,6 +2852,33 @@
                       <span>Ganti Password</span>
                     </button>
                   </div>
+                </form>
+
+                <form id="form-ganti-email" style="margin-top:14px;">
+                  <div class="grup-input">
+                    <label for="m6-profil-email">Email Terhubung (Login &amp; Lupa Password)</label>
+                    <input type="email" id="m6-profil-email" class="input-kontrol" maxlength="100" autocomplete="email"
+                      autocapitalize="none" spellcheck="false" placeholder="mis. budi@gmail.com">
+                  </div>
+                  <div class="grup-input">
+                    <label for="m6-profil-email-pw">Konfirmasi Password Saat Ini</label>
+                    <div style="position:relative;display:flex;align-items:center;">
+                      <input type="password" id="m6-profil-email-pw" class="input-kontrol" required
+                        autocomplete="current-password" style="padding-right:42px;width:100%;"
+                        placeholder="Masukkan password Anda">
+                      <button type="button" data-intip-pw="m6-profil-email-pw"
+                        aria-label="Tampilkan password konfirmasi"
+                        style="position:absolute;right:8px;background:transparent;border:none;cursor:pointer;color:inherit;padding:4px;display:flex;align-items:center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <button type="submit" id="m6-btn-simpan-email" class="btn btn-sekunder">Simpan Email
+                    Terhubung</button>
                 </form>
 
                 <div style="border-top:1px solid var(--garis);margin:16px 0 12px;"></div>
@@ -3974,8 +4001,11 @@
         tampilToast(msg, 'peringatan');
         throw new Error(msg);
       }
-      const bodyReq = namaFungsi === 'login'
-        ? { action: 'login', token: '', args: [rawArgs[0], rawArgs[1]] }
+      const aksiPublik = namaFungsi === 'login' ||
+        namaFungsi === 'mintaKodeResetPassword' ||
+        namaFungsi === 'konfirmasiResetPassword';
+      const bodyReq = aksiPublik
+        ? { action: namaFungsi, token: '', args: rawArgs }
         : { action: namaFungsi, token: rawArgs.length > 0 ? String(rawArgs[0] || '') : String(STATE.token || ''), args: rawArgs.slice(1) };
 
       let respTeks = '';
@@ -4180,7 +4210,103 @@
           }
         }).catch(function () { });
       };
+      document.querySelectorAll('[data-intip-pw]').forEach(function (btn) {
+        btn.onclick = function () {
+          const target = document.getElementById(btn.getAttribute('data-intip-pw'));
+          if (!target) return;
+          target.type = target.type === 'password' ? 'text' : 'password';
+        };
+      });
 
+      const formGantiEmail = document.getElementById('form-ganti-email');
+      if (formGantiEmail) {
+        formGantiEmail.onsubmit = function (e) {
+          e.preventDefault();
+          const emailBaru = (document.getElementById('m6-profil-email').value || '').trim().toLowerCase();
+          const pwKini = document.getElementById('m6-profil-email-pw').value;
+          denganLoading(document.getElementById('m6-btn-simpan-email'), async function () {
+            const res = await panggil('gantiEmailSaya', STATE.token, emailBaru, pwKini);
+            if (res && res.pengguna) STATE.pengguna = res.pengguna;
+            document.getElementById('m6-profil-email-pw').value = '';
+            tampilToast(emailBaru ? 'Email terhubung berhasil disimpan.' : 'Email terhubung berhasil dilepas.', 'sukses');
+          }).catch(function () { });
+        };
+      }
+
+      const modalLupaPw = document.getElementById('modal-lupa-pw');
+      const formLupaMinta = document.getElementById('form-lupa-pw-minta');
+      const formLupaKonf = document.getElementById('form-lupa-pw-konfirmasi');
+      const btnBukaLupaPw = document.getElementById('btn-buka-lupa-pw');
+      const btnTutupLupaPw = document.getElementById('btn-tutup-lupa-pw');
+      const btnUlangLupaPw = document.getElementById('btn-ulang-lupa-pw');
+      let identitasLupaAktif = '';
+
+      const resetFormLupaPw = function () {
+        if (formLupaMinta) formLupaMinta.reset();
+        if (formLupaKonf) formLupaKonf.reset();
+        teks('info-lupa-pw-otp', '');
+        if (formLupaMinta) formLupaMinta.classList.remove('disembunyikan');
+        if (formLupaKonf) formLupaKonf.classList.add('disembunyikan');
+      };
+
+      if (btnBukaLupaPw && modalLupaPw) {
+        btnBukaLupaPw.onclick = function () {
+          resetFormLupaPw();
+          const isiLogin = (document.getElementById('login-username').value || '').trim();
+          const inpId = document.getElementById('lupa-pw-username');
+          if (inpId && isiLogin) inpId.value = isiLogin;
+          modalLupaPw.classList.remove('disembunyikan');
+          if (inpId) inpId.focus();
+        };
+      }
+      if (btnTutupLupaPw && modalLupaPw) {
+        btnTutupLupaPw.onclick = function () {
+          resetFormLupaPw();
+          modalLupaPw.classList.add('disembunyikan');
+        };
+      }
+      if (btnUlangLupaPw) {
+        btnUlangLupaPw.onclick = function () {
+          if (formLupaKonf) formLupaKonf.reset();
+          if (formLupaKonf) formLupaKonf.classList.add('disembunyikan');
+          if (formLupaMinta) formLupaMinta.classList.remove('disembunyikan');
+          const inpId = document.getElementById('lupa-pw-username');
+          if (inpId) inpId.focus();
+        };
+      }
+      if (formLupaMinta) {
+        formLupaMinta.onsubmit = function (e) {
+          e.preventDefault();
+          const idVal = (document.getElementById('lupa-pw-username').value || '').trim().toLowerCase();
+          if (!idVal) return;
+          denganLoading(document.getElementById('btn-kirim-otp-pw'), async function () {
+            const res = await panggil('mintaKodeResetPassword', idVal);
+            identitasLupaAktif = idVal;
+            teks('info-lupa-pw-otp', (res && res.pesan) ? res.pesan : 'Jika akun terhubung Telegram atau email, kode OTP 6 digit telah dikirim.');
+            formLupaMinta.classList.add('disembunyikan');
+            formLupaKonf.classList.remove('disembunyikan');
+            const inpOtp = document.getElementById('lupa-pw-otp');
+            if (inpOtp) inpOtp.focus();
+          }).catch(function () { });
+        };
+      }
+      if (formLupaKonf) {
+        formLupaKonf.onsubmit = function (e) {
+          e.preventDefault();
+          const otp = (document.getElementById('lupa-pw-otp').value || '').trim();
+          const baru = document.getElementById('lupa-pw-baru').value;
+          const konf = document.getElementById('lupa-pw-konfirmasi').value;
+          if (baru !== konf) { tampilToast('Ulangi password baru tidak cocok.', 'peringatan'); return; }
+          denganLoading(document.getElementById('btn-simpan-lupa-pw'), async function () {
+            await panggil('konfirmasiResetPassword', identitasLupaAktif, otp, baru);
+            const inpLoginU = document.getElementById('login-username');
+            if (inpLoginU && identitasLupaAktif) inpLoginU.value = identitasLupaAktif;
+            resetFormLupaPw();
+            modalLupaPw.classList.add('disembunyikan');
+            tampilToast('Password berhasil direset. Silakan login dengan password baru Anda.', 'sukses');
+          }).catch(function () { });
+        };
+      }
       document.getElementById('form-ganti-password').onsubmit = function (e) {
         e.preventDefault();
         const lama = document.getElementById('pw-lama').value;
