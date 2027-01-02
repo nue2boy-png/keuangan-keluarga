@@ -108,89 +108,231 @@
       flex-shrink: 0;
     }
 
-/* Layar Login (Stitch Light & Dark, Mobile-First + Desktop Split) */
-.halaman-login {
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 68px 16px 28px;
-  position: relative;
-  background: var(--bg-utama);
-}
-.tombol-tema-login { position: fixed; top: 14px; right: 14px; z-index: 50; }
-.bungkus-login {
-  width: 100%;
-  max-width: 440px;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius);
-  border: 1px solid var(--garis);
-  background: var(--bg-kartu);
-  box-shadow: var(--shadow-kartu);
-  overflow: hidden;
-}
-.login-hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--surface-low);
-  color: var(--teks-utama);
-  padding: 24px 20px 20px;
-  border-bottom: 1px solid var(--garis);
-}
-.login-dekor {
-  position: absolute;
-  background: var(--secondary-container);
-  opacity: 0.5;
-  pointer-events: none;
-}
-.login-dekor-lingkaran { width: 120px; height: 120px; border-radius: var(--radius-pill); top: -44px; right: -36px; }
-.login-dekor-kotak { width: 62px; height: 62px; border-radius: var(--radius); bottom: -22px; right: 20px; transform: rotate(22deg); }
-.merek-baris { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-.merek-ikon { width: 40px; height: 40px; border-radius: var(--radius); flex-shrink: 0; }
-.login-merek { position: relative; z-index: 1; margin-bottom: 18px; }
-.login-merek .merek-ikon { width: 44px; height: 44px; background: var(--primary); }
-.judul-utama { font-size: 26px; font-weight: 700; line-height: 1.25; }
-.judul-utama.login-judul { font-size: 1.45rem; }
-.sub-teks { font-size: 0.875rem; color: var(--teks-sekunder); }
-.login-daftar-poin { list-style: none; display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
-.login-poin { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; line-height: 1.35; }
-.login-poin strong { display: block; font-size: 0.86rem; color: var(--teks-utama); }
-.login-poin div > span { color: var(--teks-sekunder); }
-.login-poin-ikon {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius);
-  background: var(--secondary-container);
-  color: var(--on-secondary-container);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.kartu-login { width: 100%; max-width: none; background: var(--bg-kartu); border: none; border-radius: 0; padding: 24px 20px; }
-.login-form-panel { min-width: 0; }
-.login-form-kepala { margin-bottom: 16px; }
-.login-subjudul { font-size: 1.12rem; font-weight: 700; margin-bottom: 2px; }
-.login-baris-lupa { display: flex; justify-content: flex-end; margin-top: 10px; }
-.login-btn-lupa {
-  background: transparent;
-  border: none;
-  padding: 4px 0;
-  color: var(--primary);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.login-btn-lupa:hover { text-decoration: underline; }
-.pita-info { background: var(--error-bg); color: var(--error); border: 1px solid var(--garis); border-radius: var(--radius); padding: 10px 12px; font-size: 0.82rem; margin-bottom: 14px; }
-@media (min-width: 860px) {
-  .halaman-login { padding: 32px 24px; }
-  .bungkus-login { max-width: 860px; display: grid; grid-template-columns: 1.05fr 1fr; }
-  .login-hero { padding: 36px 32px; border-bottom: none; border-right: 1px solid var(--garis); display: flex; flex-direction: column; justify-content: center; }
-  .kartu-login { padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; }
-}
+    /* Layar Login (Stitch Light & Dark, Mobile-First + Desktop Split) */
+    .halaman-login {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 28px;
+      position: relative;
+      background: var(--bg-utama);
+    }
+
+    .tombol-tema-login {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+    }
+
+    .bungkus-login {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius);
+      border: 1px solid var(--garis);
+      background: var(--bg-kartu);
+      box-shadow: var(--shadow-kartu);
+      overflow: hidden;
+    }
+
+    .login-hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-low);
+      color: var(--teks-utama);
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid var(--garis);
+    }
+
+    .login-dekor {
+      position: absolute;
+      background: var(--secondary-container);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .login-dekor-lingkaran {
+      width: 120px;
+      height: 120px;
+      border-radius: var(--radius-pill);
+      top: -44px;
+      right: -36px;
+    }
+
+    .login-dekor-kotak {
+      width: 62px;
+      height: 62px;
+      border-radius: var(--radius);
+      bottom: -22px;
+      right: 20px;
+      transform: rotate(22deg);
+    }
+
+    .merek-baris {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .merek-ikon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+
+    .login-merek {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 18px;
+    }
+
+    .login-merek .merek-ikon {
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+    }
+
+    .judul-utama {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .judul-utama.login-judul {
+      font-size: 1.45rem;
+    }
+
+    .sub-teks {
+      font-size: 0.875rem;
+      color: var(--teks-sekunder);
+    }
+
+    .login-daftar-poin {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-poin {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .login-poin strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--teks-utama);
+    }
+
+    .login-poin div>span {
+      color: var(--teks-sekunder);
+    }
+
+    .login-poin-ikon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kartu-login {
+      width: 100%;
+      max-width: none;
+      background: var(--bg-kartu);
+      border: none;
+      border-radius: 0;
+      padding: 24px 20px;
+    }
+
+    .login-form-panel {
+      min-width: 0;
+    }
+
+    .login-form-kepala {
+      margin-bottom: 16px;
+    }
+
+    .login-subjudul {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .login-baris-lupa {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .login-btn-lupa {
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      color: var(--primary);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-btn-lupa:hover {
+      text-decoration: underline;
+    }
+
+    .pita-info {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .halaman-login {
+        padding: 32px 24px;
+      }
+
+      .bungkus-login {
+        max-width: 860px;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+      }
+
+      .login-hero {
+        padding: 36px 32px;
+        border-bottom: none;
+        border-right: 1px solid var(--garis);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .kartu-login {
+        padding: 36px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+
     /* Kerangka Utama Desktop & Tablet */
     .kerangka-utama {
       display: flex;
@@ -780,7 +922,106 @@
     }
 
     /* AKHIR BLOK: RESPONSIF_HP */
+    /* Layar Cek Sesi Anti-Kedip, Pesan Error Login & Posisi Toast */
+    .layar-cek-sesi {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: var(--bg-utama);
+      color: var(--teks-utama);
+    }
+
+    .kartu-cek-sesi {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      background: var(--bg-kartu);
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-kartu);
+    }
+
+    .spinner-sesi {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 14px;
+      border: 3px solid var(--garis);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: putarSesi 0.75s linear infinite;
+    }
+
+    @keyframes putarSesi {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    html.sedang-cek-sesi #halaman-login {
+      display: none !important;
+    }
+
+    html:not(.sedang-cek-sesi) #layar-cek-sesi {
+      display: none !important;
+    }
+
+    .aksi-cek-sesi {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .btn-link-cek-sesi {
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    .btn-link-cek-sesi:hover {
+      text-decoration: underline;
+    }
+
+    .pesan-error-login {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1px solid var(--error);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    #wadah-toast {
+      top: 64px;
+      right: 14px;
+    }
   </style>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('KK_TEMA_V3') === 'dark') {
+          document.documentElement.setAttribute('data-tema', 'dark');
+        }
+        if (localStorage.getItem('KK_SESI_TOKEN_V3')) {
+          document.documentElement.classList.add('sedang-cek-sesi');
+        }
+      } catch (abaikan) { }
+    })();
+  </script>
 </head>
 
 <body>
@@ -872,113 +1113,126 @@
   <div id="wadah-toast" aria-live="polite"></div>
 
   <!-- Halaman Login (Bersih Tanpa Akun/Password Demo) -->
-  <section id="halaman-login" class="halaman-login">
-  <button type="button" id="btn-toggle-tema-login" class="btn btn-sekunder btn-ikon tombol-tema-login"
-    title="Ganti Tema" aria-label="Ganti Tema">
-    <svg class="ikon">
-      <use href="#ikon-tema" />
-    </svg>
-  </button>
-
-  <div class="bungkus-login">
-    <div class="login-hero">
-      <span class="login-dekor login-dekor-lingkaran" aria-hidden="true"></span>
-      <span class="login-dekor login-dekor-kotak" aria-hidden="true"></span>
-
-      <div class="merek-baris login-merek">
-        <img src="./icon.svg" alt="Ikon Keuangan Keluarga" class="merek-ikon">
-        <div>
-          <h1 class="judul-utama login-judul">Keuangan Keluarga</h1>
-          <p class="sub-teks">Catat bareng, rapi, dan real-time</p>
-        </div>
+  <div id="layar-cek-sesi" class="layar-cek-sesi" role="status" aria-live="polite">
+    <div class="kartu-cek-sesi">
+      <div id="spinner-cek-sesi" class="spinner-sesi" aria-hidden="true"></div>
+      <div id="judul-cek-sesi" style="font-weight:700;font-size:1rem;margin-bottom:4px;">Memuat sesi Anda...</div>
+      <div id="teks-cek-sesi" class="sub-teks">Menyiapkan data Keuangan Keluarga.</div>
+      <div class="aksi-cek-sesi">
+        <button type="button" id="btn-coba-lagi-sesi" class="btn btn-primer disembunyikan">Coba Lagi</button>
+        <button type="button" id="btn-batal-cek-sesi" class="btn-link-cek-sesi">Masuk akun lain</button>
       </div>
-
-      <ul class="login-daftar-poin">
-        <li class="login-poin">
-          <span class="login-poin-ikon" aria-hidden="true">
-            <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-          </span>
-          <div>
-            <strong>Transparan Bersama Pasangan</strong>
-            <span>Pencatatan arus kas dan rekap kontribusi tersinkron otomatis.</span>
-          </div>
-        </li>
-        <li class="login-poin">
-          <span class="login-poin-ikon" aria-hidden="true">
-            <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 3v18h18" />
-              <rect x="7" y="10" width="3" height="7" rx="1" />
-              <rect x="12" y="6" width="3" height="11" rx="1" />
-              <rect x="17" y="12" width="3" height="5" rx="1" />
-            </svg>
-          </span>
-          <div>
-            <strong>Pantau Tren &amp; Pareto 80%</strong>
-            <span>Kenali kategori pengeluaran terbesar lebih cepat setiap periode.</span>
-          </div>
-        </li>
-        <li class="login-poin">
-          <span class="login-poin-ikon" aria-hidden="true">
-            <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
-          </span>
-          <div>
-            <strong>Data Tersimpan di Sheet Pribadi</strong>
-            <span>Akses terkunci akun, login pakai username maupun email terhubung.</span>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div class="kartu-login login-form-panel">
-      <div class="login-form-kepala">
-        <h2 class="login-subjudul">Masuk ke Akun</h2>
-        <p class="sub-teks">Gunakan username atau email yang terhubung.</p>
-      </div>
-      <div id="info-api-belum-siap" class="pita-info disembunyikan">
-        Link API server (<code>/exec</code>) belum dipasang pada aplikasi ini. Hubungkan di <code>index.html</code> pada
-        Tahap 7.
-      </div>
-      <form id="form-login" autocomplete="off">
-        <div class="grup-input">
-          <label for="login-username">Username atau Email</label>
-          <input id="login-username" class="input-kontrol" type="text" maxlength="100" required
-            autocomplete="username" autocapitalize="none" spellcheck="false"
-            placeholder="mis. admin atau nama@gmail.com">
-        </div>
-        <div class="grup-input">
-          <label for="login-password">Password</label>
-          <div class="bungkus-sandi">
-            <input id="login-password" class="input-kontrol" type="password" required
-              autocomplete="current-password" placeholder="Masukkan password">
-            <button type="button" class="btn-intip" data-target="login-password"
-              aria-label="Lihat atau sembunyikan password">
-              <svg class="ikon">
-                <use href="#ikon-mata" />
-              </svg>
-            </button>
-          </div>
-        </div>
-        <button type="submit" id="btn-login" class="btn btn-primer btn-penuh">Masuk ke Aplikasi</button>
-        <div class="login-baris-lupa">
-          <button type="button" id="btn-buka-lupa-pw" class="login-btn-lupa">
-            Lupa password?
-          </button>
-        </div>
-      </form>
     </div>
   </div>
-</section>
+  <section id="halaman-login" class="halaman-login">
+    <button type="button" id="btn-toggle-tema-login" class="btn btn-sekunder btn-ikon tombol-tema-login"
+      title="Ganti Tema" aria-label="Ganti Tema">
+      <svg class="ikon">
+        <use href="#ikon-tema" />
+      </svg>
+    </button>
+
+    <div class="bungkus-login">
+      <div class="login-hero">
+        <span class="login-dekor login-dekor-lingkaran" aria-hidden="true"></span>
+        <span class="login-dekor login-dekor-kotak" aria-hidden="true"></span>
+
+        <div class="merek-baris login-merek">
+          <img src="./icon.svg" alt="Ikon Keuangan Keluarga" class="merek-ikon">
+          <div>
+            <h1 class="judul-utama login-judul">Keuangan Keluarga</h1>
+            <p class="sub-teks">Catat bareng, rapi, dan real-time</p>
+          </div>
+        </div>
+
+        <ul class="login-daftar-poin">
+          <li class="login-poin">
+            <span class="login-poin-ikon" aria-hidden="true">
+              <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <div>
+              <strong>Transparan Bersama Pasangan</strong>
+              <span>Pencatatan arus kas dan rekap kontribusi tersinkron otomatis.</span>
+            </div>
+          </li>
+          <li class="login-poin">
+            <span class="login-poin-ikon" aria-hidden="true">
+              <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <rect x="7" y="10" width="3" height="7" rx="1" />
+                <rect x="12" y="6" width="3" height="11" rx="1" />
+                <rect x="17" y="12" width="3" height="5" rx="1" />
+              </svg>
+            </span>
+            <div>
+              <strong>Pantau Tren &amp; Pareto 80%</strong>
+              <span>Kenali kategori pengeluaran terbesar lebih cepat setiap periode.</span>
+            </div>
+          </li>
+          <li class="login-poin">
+            <span class="login-poin-ikon" aria-hidden="true">
+              <svg class="ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            <div>
+              <strong>Data Tersimpan di Sheet Pribadi</strong>
+              <span>Akses terkunci akun, login pakai username maupun email terhubung.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="kartu-login login-form-panel">
+        <div class="login-form-kepala">
+          <h2 class="login-subjudul">Masuk ke Akun</h2>
+          <p class="sub-teks">Gunakan username atau email yang terhubung.</p>
+        </div>
+        <div id="info-api-belum-siap" class="pita-info disembunyikan">
+          Link API server (<code>/exec</code>) belum dipasang pada aplikasi ini. Hubungkan di <code>index.html</code>
+          pada
+          Tahap 7.
+        </div>
+        <form id="form-login" autocomplete="off">
+          <div class="grup-input">
+            <label for="login-username">Username atau Email</label>
+            <input id="login-username" class="input-kontrol" type="text" maxlength="100" required
+              autocomplete="username" autocapitalize="none" spellcheck="false"
+              placeholder="mis. admin atau nama@gmail.com">
+          </div>
+          <div class="grup-input">
+            <label for="login-password">Password</label>
+            <div class="bungkus-sandi">
+              <input id="login-password" class="input-kontrol" type="password" required autocomplete="current-password"
+                placeholder="Masukkan password">
+              <button type="button" class="btn-intip" data-target="login-password"
+                aria-label="Lihat atau sembunyikan password">
+                <svg class="ikon">
+                  <use href="#ikon-mata" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div id="pesan-error-login" class="pesan-error-login disembunyikan" role="alert" data-kosongkan="ya"></div>
+          <button type="submit" id="btn-login" class="btn btn-primer btn-penuh">Masuk ke Aplikasi</button>
+          <div class="login-baris-lupa">
+            <button type="button" id="btn-buka-lupa-pw" class="login-btn-lupa">
+              Lupa password?
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
 
   <!-- Layout Utama (Wajib Tertutup Sampai Login Sukses) -->
   <div id="halaman-utama" class="kerangka-utama disembunyikan">
@@ -4402,6 +4656,7 @@
         throw new Error(msg);
       }
       const aksiPublik = namaFungsi === 'login' ||
+        namaFungsi === 'loginDanMuat' ||
         namaFungsi === 'mintaKodeResetPassword' ||
         namaFungsi === 'konfirmasiResetPassword';
       const bodyReq = aksiPublik
@@ -4535,6 +4790,7 @@
       };
       try { localStorage.setItem(KUNCI_TOKEN_SESI, STATE.token); } catch (abaikan) { }
       perbaruiHeaderPengguna();
+      document.documentElement.classList.remove('sedang-cek-sesi');
       document.getElementById('halaman-login').classList.add('disembunyikan');
       document.getElementById('halaman-utama').classList.remove('disembunyikan');
       let menuAwal = 'm1';
@@ -4571,6 +4827,9 @@
         if (inp.type !== 'submit' && inp.type !== 'button' && inp.type !== 'checkbox' && inp.type !== 'radio') inp.value = '';
       });
       document.querySelectorAll('.latar-modal').forEach(function (m) { m.classList.add('disembunyikan'); });
+      document.documentElement.classList.remove('sedang-cek-sesi');
+      const errLoginEl = document.getElementById('pesan-error-login');
+      if (errLoginEl) { errLoginEl.textContent = ''; errLoginEl.classList.add('disembunyikan'); }
       document.getElementById('halaman-utama').classList.add('disembunyikan');
       document.getElementById('halaman-login').classList.remove('disembunyikan');
       if (pesanOpsional) tampilToast(pesanOpsional, 'peringatan');
@@ -4605,19 +4864,29 @@
         e.preventDefault();
         const u = document.getElementById('login-username').value.trim();
         const p = document.getElementById('login-password').value;
+        const errBox = document.getElementById('pesan-error-login');
+        if (errBox) { errBox.textContent = ''; errBox.classList.add('disembunyikan'); }
         denganLoading(document.getElementById('btn-login'), async function () {
-          const res = await panggil('login', u, p);
-          STATE.token = res.token;
-          STATE.pengguna = res.pengguna;
-          if (res.pengguna && res.pengguna.wajibGantiPassword) {
-            bukaModalGantiPassword(true);
-            return;
-          }
           try {
+            const res = await panggil('loginDanMuat', u, p, STATE.bulanAktif);
+            STATE.token = res.token;
+            STATE.pengguna = res.pengguna;
+            if (res.wajibGantiPassword || (res.pengguna && res.pengguna.wajibGantiPassword)) {
+              bukaModalGantiPassword(true);
+              return;
+            }
+            if (res.awal) {
+              await masukSetelahAuth(res.awal);
+              return;
+            }
             const awal = await panggil('muatAwal', STATE.token, STATE.bulanAktif);
             await masukSetelahAuth(awal);
           } catch (err) {
             STATE.token = null;
+            if (errBox) {
+              errBox.textContent = (err && err.message) ? err.message : 'Username/email atau password tidak valid.';
+              errBox.classList.remove('disembunyikan');
+            }
           }
         }).catch(function () { });
       };
@@ -4744,27 +5013,50 @@
       pasangIntipPassword();
       pasangEventInti();
 
+      const btnBatalSesi = document.getElementById('btn-batal-cek-sesi');
+      const btnCobaSesi = document.getElementById('btn-coba-lagi-sesi');
+      if (btnBatalSesi) btnBatalSesi.onclick = function () { keluarKeLogin(); };
+
       if (!apiSudahSiap()) {
+        document.documentElement.classList.remove('sedang-cek-sesi');
         document.getElementById('info-api-belum-siap').classList.remove('disembunyikan');
       } else {
         let tokenSimpan = null;
         try { tokenSimpan = localStorage.getItem(KUNCI_TOKEN_SESI); } catch (abaikan) { }
-        if (tokenSimpan) {
-          STATE.token = tokenSimpan;
-          let awal = null;
-          try {
-            awal = await panggil('muatAwal', tokenSimpan, STATE.bulanAktif);
-          } catch (err) {
-            console.warn('[AUTO_LOGIN_GAGAL]', err && err.message);
-          }
-          if (awal && STATE.token) {
+        if (!tokenSimpan) {
+          document.documentElement.classList.remove('sedang-cek-sesi');
+        } else {
+          const cekSesiTersimpan = async function () {
+            document.documentElement.classList.add('sedang-cek-sesi');
+            const sp = document.getElementById('spinner-cek-sesi');
+            if (sp) sp.classList.remove('disembunyikan');
+            if (btnCobaSesi) btnCobaSesi.classList.add('disembunyikan');
+            teks('judul-cek-sesi', 'Memuat sesi Anda...');
+            teks('teks-cek-sesi', 'Menyiapkan data Keuangan Keluarga.');
+            STATE.token = tokenSimpan;
+            let awal = null;
             try {
-              await masukSetelahAuth(awal);
-            } catch (errRender) {
-              console.error('[RENDER_AWAL_GAGAL]', errRender);
-              tampilToast('Sebagian data gagal dimuat saat refresh. Tekan F5 sekali lagi.', 'peringatan');
+              awal = await panggil('muatAwal', tokenSimpan, STATE.bulanAktif);
+            } catch (err) {
+              if (STATE.token !== tokenSimpan) return;
+              if (sp) sp.classList.add('disembunyikan');
+              teks('judul-cek-sesi', 'Koneksi sedang terkendala');
+              teks('teks-cek-sesi', (err && err.message) ? err.message : 'Gagal menghubungi server.');
+              if (btnCobaSesi) btnCobaSesi.classList.remove('disembunyikan');
+              return;
             }
-          }
+            if (STATE.token !== tokenSimpan) return;
+            if (awal) {
+              try {
+                await masukSetelahAuth(awal);
+              } catch (errRender) {
+                document.documentElement.classList.remove('sedang-cek-sesi');
+                tampilToast('Sebagian data gagal dimuat saat refresh. Tekan F5 sekali lagi.', 'peringatan');
+              }
+            }
+          };
+          if (btnCobaSesi) btnCobaSesi.onclick = function () { cekSesiTersimpan(); };
+          await cekSesiTersimpan();
         }
       }
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
